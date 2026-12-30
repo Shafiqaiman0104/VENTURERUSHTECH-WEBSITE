@@ -2244,6 +2244,72 @@ h4 {
   transform: translate(2px, -2px);
 }
 
+/* Desktop Bottom Row: 3 Portfolio Cards Visible + Seamless Left-Looping Carousel */
+.portfolio-loop-viewport {
+  --loop-gap: 28px;
+  --loop-card-w: calc((1192px - 56px) / 3);
+  position: relative;
+  margin: 0 -18px -48px;
+  padding: 48px 18px 64px;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 18px, #000 calc(100% - 18px), transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0%, #000 18px, #000 calc(100% - 18px), transparent 100%);
+}
+
+.portfolio-loop-track {
+  display: flex;
+  align-items: stretch;
+  gap: var(--loop-gap);
+  width: max-content;
+  will-change: transform;
+  transform: translate3d(0, 0, 0);
+}
+
+.portfolio-loop-track.is-looping {
+  animation: desktopPortfolioLoopLeft 34s linear infinite;
+}
+
+.portfolio-loop-viewport:hover .portfolio-loop-track.is-looping,
+.portfolio-loop-viewport:focus-within .portfolio-loop-track.is-looping {
+  animation-play-state: paused;
+}
+
+.portfolio-loop-card {
+  width: var(--loop-card-w);
+  flex: 0 0 var(--loop-card-w);
+  min-width: 0;
+}
+
+.portfolio-loop-card .proj-3d-img {
+  width: 104%;
+}
+
+@keyframes desktopPortfolioLoopLeft {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+
+  100% {
+    transform: translate3d(calc(-50% - (var(--loop-gap) / 2)), 0, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .portfolio-loop-viewport {
+    overflow-x: auto;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  .portfolio-loop-track.is-looping {
+    animation: none;
+  }
+
+  .portfolio-loop-card[aria-hidden="true"] {
+    display: none;
+  }
+}
+
 /* Mobile-Only Interactive Featured Portfolio + Auto-Looping 2-Card Mini Carousel */
 .mobile-portfolio-showcase {
   display: none;
@@ -5524,9 +5590,16 @@ footer {
     grid-template-columns: 1fr 1fr;
   }
 
-  .proj-3d-img {
+  .proj-3d-img,
+  .portfolio-loop-card .proj-3d-img {
     width: 100%;
     margin-top: -26px;
+  }
+
+  .portfolio-loop-viewport {
+    --loop-gap: 24px;
+    margin: 0 -14px -36px;
+    padding: 36px 14px 52px;
   }
 }
 
@@ -5960,7 +6033,8 @@ footer {
   }
 
   /* Portfolio Bento -> Mobile Featured + Auto-Looping 2-Card Mini Carousel */
-  .portfolio-bento {
+  .portfolio-bento,
+  .portfolio-loop-viewport {
     display: none;
   }
 
@@ -6060,7 +6134,7 @@ footer {
     width: max-content;
     will-change: transform;
     transform: translate3d(0, 0, 0);
-    animation: mobileMiniLoopLeft 18s linear infinite;
+    animation: mobileMiniLoopLeft 30s linear infinite;
   }
 
   .mobile-mini-viewport:hover .mobile-mini-track,
