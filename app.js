@@ -73,6 +73,53 @@
 
     animTargets.forEach(el => stableObserver.observe(el));
 
+    // 4. Desktop Bottom Portfolio Row: 3 Cards Visible + Seamless Left-Looping Carousel
+    (function initDesktopPortfolioLoop() {
+      const viewportEl = document.getElementById('portfolioLoopViewport');
+      const trackEl = document.getElementById('portfolioLoopTrack');
+      const bentoTopEl = document.getElementById('portfolioBentoTop');
+      if (!viewportEl || !trackEl) return;
+
+      const originalCards = Array.from(trackEl.children);
+      if (originalCards.length > 0 && !trackEl.dataset.loopCloned) {
+        const frag = document.createDocumentFragment();
+        originalCards.forEach(card => {
+          const clone = card.cloneNode(true);
+          clone.setAttribute('aria-hidden', 'true');
+          clone.querySelectorAll('a, button').forEach(el => el.setAttribute('tabindex', '-1'));
+          frag.appendChild(clone);
+        });
+        trackEl.appendChild(frag);
+        trackEl.dataset.loopCloned = 'true';
+        trackEl.classList.add('is-looping');
+      }
+
+      function syncLoopCardWidth() {
+        const vw = window.innerWidth;
+        if (vw <= 760) return;
+
+        const isTablet = vw <= 1060;
+        const visibleCount = isTablet ? 2 : 3;
+        const gap = isTablet ? 24 : 28;
+        const padX = isTablet ? 28 : 36;
+        const containerW = (bentoTopEl && bentoTopEl.clientWidth > 0)
+          ? bentoTopEl.clientWidth
+          : Math.max(0, viewportEl.clientWidth - padX);
+
+        if (containerW > 0) {
+          const cardW = (containerW - gap * (visibleCount - 1)) / visibleCount;
+          viewportEl.style.setProperty('--loop-gap', gap + 'px');
+          viewportEl.style.setProperty('--loop-card-w', cardW.toFixed(2) + 'px');
+        }
+      }
+
+      syncLoopCardWidth();
+      window.addEventListener('resize', syncLoopCardWidth);
+      if (typeof ResizeObserver !== 'undefined' && bentoTopEl) {
+        new ResizeObserver(syncLoopCardWidth).observe(bentoTopEl);
+      }
+    })();
+
     // 5. Interactive 3D Mouse Tilt on Pop-Out Portfolio Cards
     document.querySelectorAll('.tilt-card').forEach(card => {
       const img = card.querySelector('.proj-3d-img');
@@ -339,6 +386,48 @@ Please share the recommended solution and pricing for our business. Thank you!`;
           inProgress: true,
           btnLabel: 'Visit Website',
           href: 'https://wnbaquasports.venturerushtech.com/',
+          external: true
+        },
+        {
+          id: 'wnb-royale-thai',
+          img: 'image/portfolio6.webp',
+          fallback: 'https://venturerushtech.com/image/portfolio6.webp',
+          cat: 'Fine Dining · 100% Halal Thai',
+          title: 'White N Black Royale Thai',
+          desc: 'Royal 100% Halal Thai dining portal in Eco Majestic, Semenyih. Showcases 80+ signature dishes, live seafood, Grand & Signature private halls, and instant table reservations.',
+          features: '80+ Menu · Table Booking',
+          statusText: 'Still in progress',
+          inProgress: true,
+          btnLabel: 'Visit Website',
+          href: 'https://wnbroyalethai.netlify.app/',
+          external: true
+        },
+        {
+          id: 'wnb-lakeside',
+          img: 'image/portfolio7.webp',
+          fallback: 'https://venturerushtech.com/image/portfolio7.webp',
+          cat: 'Lakeside Dining · Western Grill',
+          title: 'WNB Lakeside Titiwangsa',
+          desc: '100% Halal Western grill and lakeside dining portal at Taman Tasik Titiwangsa, KL. Highlights Black Angus signature cuts, floating Crystal Dome dining, and private event bookings.',
+          features: 'Crystal Dome · Grill Hub',
+          statusText: 'Still in progress',
+          inProgress: true,
+          btnLabel: 'Visit Website',
+          href: 'https://wnblakeside.netlify.app/',
+          external: true
+        },
+        {
+          id: 'wnb-nuis',
+          img: 'image/portfolio8.webp',
+          fallback: 'https://venturerushtech.com/image/portfolio8.webp',
+          cat: 'F&B Heritage · Kampung & Kawah',
+          title: 'Nasi Ulam Ikan Sumbat',
+          desc: 'Authentic Masakan Kawah & Kampung dining portal by White N Black in Taman Sri Rampai, KL. Features daily kawah menus, live open status, and a 70+ dish Ramadhan buffet showcase.',
+          features: 'Kawah Menu · Buffet',
+          statusText: 'Still in progress',
+          inProgress: true,
+          btnLabel: 'Visit Website',
+          href: 'https://wnbnuis.netlify.app/',
           external: true
         }
       ];
