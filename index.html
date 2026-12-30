@@ -626,7 +626,7 @@
     </div>
   </section>
 
-  <!-- ==================== I: INTEREST — 3D POP-OUT PORTFOLIO ON PURE WHITE (portfolio1.png – portfolio5.png) ==================== -->
+  <!-- ==================== I: INTEREST — 3D POP-OUT PORTFOLIO ON PURE WHITE (portfolio1.webp – portfolio8.webp) ==================== -->
   <section id="portfolio" class="section-pad portfolio-section">
     <div class="container editorial-flow">
       <div class="index-line anim-reveal">Real Production Platforms</div>
@@ -636,7 +636,8 @@
       <p class="editorial-desc anim-reveal">Every project below is a live production platform built by VentureRush Tech. Each system combines custom design, fast speed, and real sales automation.</p>
       <div class="editorial-rule" aria-hidden="true"></div>
 
-      <div class="portfolio-bento">
+      <!-- Desktop Top Row: 2 Featured Portfolio Cards -->
+      <div class="portfolio-bento" id="portfolioBentoTop">
         <!-- Project 1 -->
         <article class="proj-card span-3 anim-reveal stagger-1 tilt-card">
           <div class="proj-stage-3d">
@@ -680,72 +681,143 @@
             </div>
           </div>
         </article>
+      </div>
 
-        <!-- Project 3 -->
-        <article class="proj-card span-2 anim-reveal stagger-1 tilt-card">
-          <div class="proj-stage-3d">
-            <figure class="clean-figure"><img class="proj-3d-img" src="image/portfolio3.webp" onerror="this.onerror=null;this.src='https://venturerushtech.com/image/portfolio3.webp';" alt="South Wave Watersport Adventure" width="1182" height="804" srcset="image/portfolio3.webp 1x, image/portfolio3.webp 2x" /><figcaption class="clean-figcaption">South Wave Puteri Harbour marina fleet & rental timer system.</figcaption></figure>
-          </div>
-          <div class="proj-body">
-            <div class="proj-cat">Puteri Harbour · Marine Booking</div>
-            <h3>South Wave Watersport</h3>
-            <p>Watersport booking hub and fleet engine built for Puteri Harbour Marina. Manages kayak rentals, electric boats, yacht charters, and automated rental countdown timers.</p>
-            <div class="proj-features">
-              <span>Order Hub · Rental Timer</span>
-              <span class="proj-status-pill">Live</span>
+      <!-- Desktop Bottom Row: 3 Portfolio Cards Visible + Seamless Left-Looping Carousel -->
+      <div class="portfolio-loop-viewport anim-reveal" id="portfolioLoopViewport" aria-label="More Portfolio Projects">
+        <div class="portfolio-loop-track" id="portfolioLoopTrack">
+          <!-- Project 3 -->
+          <article class="proj-card portfolio-loop-card tilt-card">
+            <div class="proj-stage-3d">
+              <figure class="clean-figure"><img class="proj-3d-img" src="image/portfolio3.webp" onerror="this.onerror=null;this.src='https://venturerushtech.com/image/portfolio3.webp';" alt="South Wave Watersport Adventure" width="1182" height="804" srcset="image/portfolio3.webp 1x, image/portfolio3.webp 2x" /><figcaption class="clean-figcaption">South Wave Puteri Harbour marina fleet & rental timer system.</figcaption></figure>
             </div>
-            <div class="proj-action-row">
-              <a href="portfolio-southwave.html" class="btn btn-navy proj-btn">
-                View Details
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-              </a>
+            <div class="proj-body">
+              <div class="proj-cat">Puteri Harbour · Marine Booking</div>
+              <h3>South Wave Watersport</h3>
+              <p>Watersport booking hub and fleet engine built for Puteri Harbour Marina. Manages kayak rentals, electric boats, yacht charters, and automated rental countdown timers.</p>
+              <div class="proj-features">
+                <span>Order Hub · Rental Timer</span>
+                <span class="proj-status-pill">Live</span>
+              </div>
+              <div class="proj-action-row">
+                <a href="portfolio-southwave.html" class="btn btn-navy proj-btn">
+                  View Details
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                </a>
+              </div>
             </div>
-          </div>
-        </article>
+          </article>
 
-        <!-- Project 4 -->
-        <article class="proj-card span-2 anim-reveal stagger-2 tilt-card">
-          <div class="proj-stage-3d">
-            <figure class="clean-figure"><img class="proj-3d-img" src="image/portfolio4.webp" onerror="this.onerror=null;this.src='https://venturerushtech.com/image/portfolio4.webp';" alt="Bayu Seafood Dining Platform" width="1182" height="804" srcset="image/portfolio4.webp 1x, image/portfolio4.webp 2x" /><figcaption class="clean-figcaption">Bayu Seafood interactive 360° VR tour & VIP ballroom portal.</figcaption></figure>
-          </div>
-          <div class="proj-body">
-            <div class="proj-cat">Hospitality · Interactive 360° VR</div>
-            <h3>Bayu Seafood Dining</h3>
-            <p>Lakeside Halal live seafood dining portal built for Kuala Lumpur. Features interactive 360° virtual tours, scroll-driven storytelling, VIP suites, and a private ballroom CMS.</p>
-            <div class="proj-features">
-              <span>360° VR Tour · VIP Bookings</span>
-              <span class="proj-status-pill">Live</span>
+          <!-- Project 4 -->
+          <article class="proj-card portfolio-loop-card tilt-card">
+            <div class="proj-stage-3d">
+              <figure class="clean-figure"><img class="proj-3d-img" src="image/portfolio4.webp" onerror="this.onerror=null;this.src='https://venturerushtech.com/image/portfolio4.webp';" alt="Bayu Seafood Dining Platform" width="1182" height="804" srcset="image/portfolio4.webp 1x, image/portfolio4.webp 2x" /><figcaption class="clean-figcaption">Bayu Seafood interactive 360° VR tour & VIP ballroom portal.</figcaption></figure>
             </div>
-            <div class="proj-action-row">
-              <a href="portfolio-bayu-seafood.html" class="btn btn-navy proj-btn">
-                View Details
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-              </a>
+            <div class="proj-body">
+              <div class="proj-cat">Hospitality · Interactive 360° VR</div>
+              <h3>Bayu Seafood Dining</h3>
+              <p>Lakeside Halal live seafood dining portal built for Kuala Lumpur. Features interactive 360° virtual tours, scroll-driven storytelling, VIP suites, and a private ballroom CMS.</p>
+              <div class="proj-features">
+                <span>360° VR Tour · VIP Bookings</span>
+                <span class="proj-status-pill">Live</span>
+              </div>
+              <div class="proj-action-row">
+                <a href="portfolio-bayu-seafood.html" class="btn btn-navy proj-btn">
+                  View Details
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                </a>
+              </div>
             </div>
-          </div>
-        </article>
+          </article>
 
-        <!-- Project 5 -->
-        <article class="proj-card span-2 anim-reveal stagger-3 tilt-card">
-          <div class="proj-stage-3d">
-            <figure class="clean-figure"><img class="proj-3d-img" src="image/portfolio5.webp" onerror="this.onerror=null;this.src='https://venturerushtech.com/image/portfolio5.webp';" alt="White & Black Aquasports Platform" width="597" height="418" srcset="image/portfolio5.webp 1x, image/portfolio5.webp 2x" /><figcaption class="clean-figcaption">White & Black Aquasports multi-branch lake booking hub.</figcaption></figure>
-          </div>
-          <div class="proj-body">
-            <div class="proj-cat">Lake Recreation · Multi-Branch</div>
-            <h3>White &amp; Black Aquasports</h3>
-            <p>Multi-branch lake recreation and Crystal Dome reservation platform across Kuala Lumpur. Connects bookings smoothly for both Tasik Titiwangsa and Ripplebay Taman Botani Perdana.</p>
-            <div class="proj-features">
-              <span>Crystal Dome · Fleet Hub</span>
-              <span class="proj-status-pill status-progress">Still in progress</span>
+          <!-- Project 5 -->
+          <article class="proj-card portfolio-loop-card tilt-card">
+            <div class="proj-stage-3d">
+              <figure class="clean-figure"><img class="proj-3d-img" src="image/portfolio5.webp" onerror="this.onerror=null;this.src='https://venturerushtech.com/image/portfolio5.webp';" alt="White & Black Aquasports Platform" width="597" height="418" srcset="image/portfolio5.webp 1x, image/portfolio5.webp 2x" /><figcaption class="clean-figcaption">White & Black Aquasports multi-branch lake booking hub.</figcaption></figure>
             </div>
-            <div class="proj-action-row">
-              <a href="https://wnbaquasports.venturerushtech.com/" target="_blank" rel="noopener noreferrer" class="btn btn-blue proj-btn proj-btn-visit">
-                Visit Website
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
-              </a>
+            <div class="proj-body">
+              <div class="proj-cat">Lake Recreation · Multi-Branch</div>
+              <h3>White &amp; Black Aquasports</h3>
+              <p>Multi-branch lake recreation and Crystal Dome reservation platform across Kuala Lumpur. Connects bookings smoothly for both Tasik Titiwangsa and Ripplebay Taman Botani Perdana.</p>
+              <div class="proj-features">
+                <span>Crystal Dome · Fleet Hub</span>
+                <span class="proj-status-pill status-progress">Still in progress</span>
+              </div>
+              <div class="proj-action-row">
+                <a href="https://wnbaquasports.venturerushtech.com/" target="_blank" rel="noopener noreferrer" class="btn btn-blue proj-btn proj-btn-visit">
+                  Visit Website
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+                </a>
+              </div>
             </div>
-          </div>
-        </article>
+          </article>
+
+          <!-- Project 6 -->
+          <article class="proj-card portfolio-loop-card tilt-card">
+            <div class="proj-stage-3d">
+              <figure class="clean-figure"><img class="proj-3d-img" src="image/portfolio6.webp" onerror="this.onerror=null;this.src='https://venturerushtech.com/image/portfolio6.webp';" alt="White N Black Royale Thai Platform" width="1182" height="804" srcset="image/portfolio6.webp 1x, image/portfolio6.webp 2x" /><figcaption class="clean-figcaption">White N Black Royale Thai dining &amp; table reservation portal.</figcaption></figure>
+            </div>
+            <div class="proj-body">
+              <div class="proj-cat">Fine Dining · 100% Halal Thai</div>
+              <h3>White N Black Royale Thai</h3>
+              <p>Royal 100% Halal Thai dining portal in Eco Majestic, Semenyih. Showcases 80+ signature dishes, live seafood, Grand &amp; Signature private halls, and instant table reservations.</p>
+              <div class="proj-features">
+                <span>80+ Menu · Table Booking</span>
+                <span class="proj-status-pill status-progress">Still in progress</span>
+              </div>
+              <div class="proj-action-row">
+                <a href="https://wnbroyalethai.netlify.app/" target="_blank" rel="noopener noreferrer" class="btn btn-blue proj-btn proj-btn-visit">
+                  Visit Website
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 7 -->
+          <article class="proj-card portfolio-loop-card tilt-card">
+            <div class="proj-stage-3d">
+              <figure class="clean-figure"><img class="proj-3d-img" src="image/portfolio7.webp" onerror="this.onerror=null;this.src='https://venturerushtech.com/image/portfolio7.webp';" alt="WNB Lakeside Titiwangsa Platform" width="1182" height="804" srcset="image/portfolio7.webp 1x, image/portfolio7.webp 2x" /><figcaption class="clean-figcaption">WNB Lakeside 100% Halal Western grill &amp; Crystal Dome booking portal.</figcaption></figure>
+            </div>
+            <div class="proj-body">
+              <div class="proj-cat">Lakeside Dining · Western Grill</div>
+              <h3>WNB Lakeside Titiwangsa</h3>
+              <p>100% Halal Western grill and lakeside dining portal at Taman Tasik Titiwangsa, KL. Highlights Black Angus signature cuts, floating Crystal Dome dining, and private event bookings.</p>
+              <div class="proj-features">
+                <span>Crystal Dome · Grill Hub</span>
+                <span class="proj-status-pill status-progress">Still in progress</span>
+              </div>
+              <div class="proj-action-row">
+                <a href="https://wnblakeside.netlify.app/" target="_blank" rel="noopener noreferrer" class="btn btn-blue proj-btn proj-btn-visit">
+                  Visit Website
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 8 -->
+          <article class="proj-card portfolio-loop-card tilt-card">
+            <div class="proj-stage-3d">
+              <figure class="clean-figure"><img class="proj-3d-img" src="image/portfolio8.webp" onerror="this.onerror=null;this.src='https://venturerushtech.com/image/portfolio8.webp';" alt="Nasi Ulam Ikan Sumbat Platform" width="1182" height="804" srcset="image/portfolio8.webp 1x, image/portfolio8.webp 2x" /><figcaption class="clean-figcaption">Nasi Ulam Ikan Sumbat Masakan Kawah &amp; Kampung dining portal.</figcaption></figure>
+            </div>
+            <div class="proj-body">
+              <div class="proj-cat">F&amp;B Heritage · Kampung &amp; Kawah</div>
+              <h3>Nasi Ulam Ikan Sumbat</h3>
+              <p>Authentic Masakan Kawah &amp; Kampung dining portal by White N Black in Taman Sri Rampai, KL. Features daily kawah menus, live open status, and a 70+ dish Ramadhan buffet showcase.</p>
+              <div class="proj-features">
+                <span>Kawah Menu · Buffet</span>
+                <span class="proj-status-pill status-progress">Still in progress</span>
+              </div>
+              <div class="proj-action-row">
+                <a href="https://wnbnuis.netlify.app/" target="_blank" rel="noopener noreferrer" class="btn btn-blue proj-btn proj-btn-visit">
+                  Visit Website
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+                </a>
+              </div>
+            </div>
+          </article>
+        </div>
       </div>
 
       <!-- Mobile-Only Interactive Portfolio Showcase (Full-Width Featured Top + Auto-Looping 2-Card Mini Grid Below) -->
